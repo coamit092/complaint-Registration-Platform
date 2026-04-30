@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complaint Registration Platform</title>
+    <meta name="description" content="Register and view community complaints easily.">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">Complaint<span class="highlight">Platform</span></div>
+        <ul class="nav-links">
+            <li><a href="#" id="nav-home" class="active">Home</a></li>
+            <li><a href="#" id="nav-submit">Submit Complaint</a></li>
+        </ul>
+    </nav>
+
+    <main class="container">
+        <!-- Home View -->
+        <section id="view-home" class="view active-view">
+            <header class="section-header">
+                <h1>Registered Complaints</h1>
+                <p>View the latest issues reported by the community.</p>
+            </header>
+            <div id="complaints-container" class="complaints-grid">
+                <!-- Complaints will be injected here dynamically -->
+            </div>
+            <div id="empty-state" class="empty-state hidden">
+                <p>No complaints registered yet. Be the first to report an issue.</p>
+                <button id="btn-empty-submit" class="btn primary-btn">Submit a Complaint</button>
+            </div>
+        </section>
+
+        <!-- Submit View -->
+        <section id="view-submit" class="view hidden">
+            <div class="form-card">
+                <header class="section-header">
+                    <h1>Submit a Complaint</h1>
+                    <p>Provide details about your issue below.</p>
+                </header>
+                <form id="complaint-form">
+                    <div id="step-1">
+                        <div class="form-group">
+                            <label for="name">Full Name</label>
+                            <input type="text" id="name" name="name" required placeholder="John Doe">
+                        </div>
+                        <div class="form-group">
+                            <label for="city">City</label>
+                            <input type="text" id="city" name="city" required placeholder="New York">
+                        </div>
+                        <div class="form-group">
+                            <label for="complaint">Complaint Details</label>
+                            <textarea id="complaint" name="complaint" rows="5" required placeholder="Describe the issue..."></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="apiKey">Gemini API Key</label>
+                            <input type="password" id="apiKey" name="apiKey" required placeholder="Enter your Gemini API key">
+                        </div>
+                        <button type="button" id="btn-generate-question" class="btn primary-btn submit-btn">Next Step: Get Follow-up Question</button>
+                    </div>
+                    
+                    <div id="step-2" class="hidden">
+                        <div class="form-group">
+                            <label for="aiAnswer" id="aiQuestionLabel">Generating question...</label>
+                            <textarea id="aiAnswer" name="aiAnswer" rows="4" placeholder="Your answer..."></textarea>
+                        </div>
+                        <button type="submit" id="btn-final-submit" class="btn primary-btn submit-btn">Submit Final Complaint</button>
+                        <button type="button" id="btn-back" class="btn secondary-btn" style="margin-top: 10px;">Back</button>
+                    </div>
+                </form>
+                <div id="success-message" class="success-message hidden">
+                    Complaint submitted successfully!
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
